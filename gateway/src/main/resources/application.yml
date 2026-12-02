@@ -1,0 +1,22 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: 8081
+
+spring:
+  application:
+    name: taskgateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: task-http
+              uri: ${TASK_API_HTTP_URI:http://127.0.0.1:8080}
+              predicates:
+                - Path=/hello,/api/tasks,/api/tasks/**,/events/tasks
+            - id: task-websocket
+              uri: ${TASK_API_WS_URI:ws://127.0.0.1:8080}
+              predicates:
+                - Path=/ws
+              filters:
+                - PreserveHostHeader

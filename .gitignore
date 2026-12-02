@@ -1,0 +1,13 @@
+target/
+.env
+.env.*
+!.env.example
+/jenkins_home/
+.idea/
+*.iml
+.vscode/
+*.log
+*.pem
+*.key
+.DS_Store
+Thumbs.db

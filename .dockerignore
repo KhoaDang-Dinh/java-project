@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!target/
+target/*
+!target/container/
+target/container/*
+!target/container/app.jar
